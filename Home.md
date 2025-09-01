@@ -71,3 +71,24 @@ sudo mount /dev/<small_drive1> /mnt/<mount_point1>
 
 #Take an initial snapshot (optional but recommended)
 sudo zfs snapshot <pool_name>/<dataset1>@initial
+
+```
+### 5-Drive ZFS pool layout:
+```
+        ZFS Pool: <pool_name>
+   ================================
+
+       Mirror 1          Mirror 2
+   ----------------   ----------------
+   | Drive 1 |         | Drive 3 |
+   | Drive 2 |         | Drive 4 |
+   ----------------   ----------------
+        |                   |
+        +------ striped ------+
+               (usable storage = 2 drives)
+
+Hot Spare:
+   ----------------
+   | Drive 5 |
+   ----------------
+   (automatically replaces a failed drive in either mirror)
