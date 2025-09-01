@@ -13,6 +13,9 @@ sudo pacman -S zfs-dkms zfs-utils
 #Load the ZFS kernel module
 sudo modprobe zfs
 
+#List all drives
+lsblk
+
 #Wipe old partitions on the drives for the main pool
 # WARNING: This will erase ALL DATA on these drives
 sudo wipefs -a /dev/<drive1> /dev/<drive2> /dev/<drive3> /dev/<drive4> /dev/<drive5>
