@@ -3,6 +3,17 @@
 
 This is a fill-in-the-blank guide for creating a ZFS pool with mirrored drives, optional hot spare, and mounting additional smaller drives individually.
 
+## Notes:
+`<drive1>` … `<drive5>` - drives for the main pool
+
+`<pool_name>` - name for your ZFS pool (e.g., media)
+
+`<dataset1>`, `<dataset2>` - datasets for organization (e.g., projects, games)
+
+`<small_drive1>` - individually mounted drives
+
+Snapshots help rollback edits and prevent accidental data loss
+
 ```bash
 #Update your system
 sudo pacman -Syu
